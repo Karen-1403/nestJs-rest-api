@@ -1,24 +1,28 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 
 @Injectable()
 export class UsersService {
   private users = [
-    { id: 1, name: 'John Doe', email: 'john.doe@example.com', role: 'admin' },
+    { id: 1, name: 'John Doe', email: 'john.doe@example.com', role: 'ADMIN' },
     {
       id: 2,
       name: 'Jane Smith',
       email: 'jane.smith@example.com',
-      role: 'engineer',
+      role: 'ENGINEER',
     },
   ];
   findAll(role?: 'INTERN' | 'ENGINEER' | 'ADMIN') {
     if (role) {
-      return this.users.filter((user) => user.role === role);
+      const roleArray = this.users.filter((user) => user.role === role);
+      if (roleArray.length === 0)
+        throw new NotFoundException(`No users found with role ${role}`);
+      return roleArray;
     }
     return this.users;
   }
   findOne(id: number) {
     const user = this.users.find((user) => user.id === id);
+    if (!user) throw new NotFoundException(`User with id ${id} not found`);
     return user;
   }
 
