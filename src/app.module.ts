@@ -5,6 +5,7 @@ import { UsersModule } from './users/users.module.js';
 import { DatabaseModule } from './database/database.module.js';
 import { EmployeesModule } from './employees/employees.module.js';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import { MyLoggerModule } from './my-logger/my-logger.module.js';
 
 @Module({
   imports: [
@@ -23,6 +24,7 @@ import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
         limit: 100,
       },
     ]),
+    MyLoggerModule,
   ],
   controllers: [AppController],
   providers: [
